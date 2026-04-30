@@ -101,7 +101,5 @@ $total  = $result ? $result->num_rows : 0;
   </div>
 
 </main>
-
-<footer>&copy; <?= date('Y') ?> <span>CrudApp</span> &nbsp;·&nbsp; Built with PHP &amp; MySQL</footer>
 </body>
 </html>

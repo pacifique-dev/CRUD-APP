@@ -9,18 +9,17 @@ if (isset($_POST['submit'])) {
     $password   = trim($_POST['password']);
     $gender     = $_POST['gender'];
 
-    // Basic validation
     if (empty($first_name) || empty($last_name) || empty($email) || empty($password)) {
         $error = "All fields are required.";
     } else {
-        // Hash the password
+
         $hashed_password = password_hash($password, PASSWORD_DEFAULT);
 
-        // Use prepared statement to prevent SQL injection
         $stmt = $conn->prepare(
             "INSERT INTO users (fname, lname, email, password, gender)
              VALUES (?, ?, ?, ?, ?)"
         );
+
         $stmt->bind_param("sssss", $first_name, $last_name, $email, $hashed_password, $gender);
 
         if ($stmt->execute()) {
@@ -28,8 +27,10 @@ if (isset($_POST['submit'])) {
         } else {
             $error = "Error: " . $conn->error;
         }
+
         $stmt->close();
     }
+
     $conn->close();
 }
 ?>
@@ -73,6 +74,7 @@ if (isset($_POST['submit'])) {
                    class="form-control" placeholder="John"
                    value="<?= htmlspecialchars($_POST['firstname'] ?? '') ?>" required>
           </div>
+
           <div class="form-group">
             <label for="lastname">Last Name</label>
             <input type="text" id="lastname" name="lastname"
@@ -101,6 +103,7 @@ if (isset($_POST['submit'])) {
               <input type="radio" name="gender" value="Male"
                 <?= (($_POST['gender'] ?? 'Male') === 'Male') ? 'checked' : '' ?>> Male
             </label>
+
             <label class="radio-label">
               <input type="radio" name="gender" value="Female"
                 <?= (($_POST['gender'] ?? '') === 'Female') ? 'checked' : '' ?>> Female

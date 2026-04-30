@@ -24,17 +24,15 @@
     <form action="authenticate.php" method="POST" novalidate>
 
       <div class="form-group">
-        <label for="username">Email</label>
-        <input type="text" id="username" name="username"
-               class="form-control" placeholder="steve@gmail.com"
-               required autofocus autocomplete="email">
+        <label for="email">Email</label>
+        <input type="text" id="email" name="email"
+               class="form-control" placeholder="Enter your email " required>
       </div>
 
       <div class="form-group">
         <label for="password">Password</label>
         <input type="password" id="password" name="password"
-               class="form-control" placeholder="••••••••••••••••"
-               required autocomplete="current-password">
+               class="form-control" placeholder="Enter your password" required>
       </div>
 
       <div style="margin-top: 8px;">
